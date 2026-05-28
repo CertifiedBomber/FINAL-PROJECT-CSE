@@ -1,0 +1,44 @@
+from student import Student
+from course import Course
+
+course1 = Course("Computer Science")
+course2 = Course("Math")
+course3 = Course("English")
+course4 = Course("History")
+course5 = Course("Biology")
+course6 = Course("Spanish")
+
+student1 = Student("Caleb", "Jiang")
+student2 = Student("Adarsh", "Vytla")
+student3 = Student("Aavi", "Patel")
+
+student1.add_course(course1)
+student1.add_course(course2)
+student1.add_course(course3)
+student1.add_course(course4)
+
+student2.add_course(course2)
+student2.add_course(course3)
+student2.add_course(course4)
+student2.add_course(course5)
+
+student3.add_course(course1)
+student3.add_course(course4)
+student3.add_course(course5)
+student3.add_course(course6)
+
+student_list = []
+
+student_list.append(student1)
+student_list.append(student2)
+student_list.append(student3)
+
+print(student_list)
+
+for student in student_list:
+    print(student.get_name())
+
+    for course in student.get_schedule():
+        print(course)
+
+    print()
