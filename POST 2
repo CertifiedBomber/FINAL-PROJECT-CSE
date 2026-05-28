@@ -1,0 +1,23 @@
+from datetime import datetime
+
+class Post:
+    post_id = 0
+
+    def __init__(self, user_name, message):
+        self.user_name = user_name
+        self.message = message
+        self.timestamp = datetime.now()
+        Post.post_id += 1
+        self.post_id = Post.post_id
+
+    def __str__(self):
+        return self.user_name + " - " + self.message
+
+    def set_message(self, msg):
+        self.message = msg
+
+    def get_user_name(self):
+        return self.user_name
+
+    def get_post_id(self):
+        return self.post_id
