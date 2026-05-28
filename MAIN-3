@@ -1,0 +1,29 @@
+from Post import Post
+
+all_posts_archive = []
+
+username = input("Enter your username: ")
+print("Welcome to your profile,", username)
+
+user_input = input("Enter a command (add, remove, change user, print, quit): ")
+
+while user_input != "quit":
+
+    if user_input == "add":
+        message = input("Enter your message: ")
+        new_post = Post(username, message)
+        all_posts_archive.append(new_post)
+
+    elif user_input == "remove":
+        index = int(input("Enter index to remove: "))
+        if 0 <= index < len(all_posts_archive):
+            del all_posts_archive[index]
+
+    elif user_input == "change user":
+        username = input("Enter new username: ")
+
+    elif user_input == "print":
+        for post in all_posts_archive:
+            print(post)
+
+    user_input = input("Enter a command (add, remove, change user, print, quit): ")
